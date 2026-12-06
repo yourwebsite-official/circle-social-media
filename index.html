@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circle — Connect with your people</title>
+<style>
+:root{--blue:#3978f6;--blue2:#eaf1ff;--ink:#172033;--muted:#7b8497;--line:#edf0f5;--bg:#f6f8fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,20px);position:sticky;top:0;z-index:10}
+.brand{font-size:25px;font-weight:850;letter-spacing:-1.3px;color:var(--blue)}.brand span{color:var(--ink)}
+.search{width:min(360px,36vw);background:#f4f6fa;border-radius:12px;padding:10px 14px;border:1px solid transparent;outline:none}.search:focus{border-color:#b7ccff;background:white}
+.top-actions{display:flex;align-items:center;gap:16px}.iconbtn{background:#f3f6fc;border-radius:12px;width:40px;height:40px;font-size:18px;color:#526078}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dce8ff;color:#2759b9;font-weight:800}
+.layout{max-width:1240px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:230px minmax(0,620px) 280px;gap:24px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px}
+.sidebar{padding:18px;height:max-content;position:sticky;top:92px}.profile-mini{display:flex;align-items:center;gap:11px;padding:4px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}.profile-mini small,.muted{color:var(--muted)}.nav{display:flex;align-items:center;gap:13px;padding:12px;border-radius:12px;color:#58647a;margin:3px 0;font-weight:600}.nav.active,.nav:hover{background:var(--blue2);color:var(--blue)}.nav b{font-size:18px;width:22px;text-align:center}
+.main{min-width:0}.stories{padding:17px;display:flex;gap:17px;overflow:auto;margin-bottom:18px}.story{min-width:60px;text-align:center;font-size:12px;color:#667085}.story-ring{width:54px;height:54px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#3978f6,#a56bff);margin:0 auto 6px}.story-ring div{height:100%;border:3px solid white;border-radius:50%;display:grid;place-items:center;background:#e8efff;font-size:22px}.story:first-child .story-ring{background:#dce7ff}.story:first-child .story-ring div{color:var(--blue);font-size:25px}
+.composer{padding:17px;margin-bottom:18px}.compose-top{display:flex;gap:12px;align-items:center}.compose-top textarea{flex:1;resize:vertical;min-height:42px;max-height:110px;border:0;outline:0;background:#f6f8fc;border-radius:13px;padding:12px 14px}.compose-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.tool{background:transparent;color:#6c7890;padding:7px 9px;border-radius:9px}.tool:hover{background:#f3f6fc}.primary{background:var(--blue);color:white;padding:9px 18px;border-radius:10px;font-weight:700}.primary:hover{background:#2868e9}
+.post{padding:18px;margin-bottom:18px}.post-head{display:flex;align-items:center;gap:11px}.post-head .meta{flex:1}.post-head strong{display:block}.post-head small{color:var(--muted)}.more{background:transparent;color:#8992a3;font-size:20px}.post p{color:#475166;margin:14px 0}.post-image{height:260px;border-radius:14px;display:grid;place-items:center;font-size:68px;overflow:hidden}.art1{background:linear-gradient(135deg,#d9e8ff,#b8cdfa)}.art2{background:linear-gradient(135deg,#fbe6d9,#f2c5b4)}.art3{background:linear-gradient(135deg,#d8f0e6,#a9d9c7)}.post-actions{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.action{background:transparent;color:#7b8497;font-weight:600}.action.liked{color:#e34f72}.comments{margin-top:12px;display:none}.comments.show{display:block}.comment{background:#f6f8fc;padding:10px 12px;border-radius:10px;margin:7px 0;color:#58647a}.commentbox{display:flex;gap:8px;margin-top:8px}.commentbox input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:9px}
+.rightcol{display:flex;flex-direction:column;gap:18px}.rightcard{padding:18px}.rightcard h3{margin:0 0 14px;font-size:16px}.person{display:flex;align-items:center;gap:10px;margin:13px 0}.person .meta{flex:1;min-width:0}.person small{display:block;color:var(--muted)}.follow{background:var(--blue2);color:var(--blue);padding:7px 11px;border-radius:9px;font-weight:700;font-size:12px}.follow.following{background:#eef1f6;color:#6d778a}.trend{padding:10px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend small{color:var(--muted)}.trend strong{display:block;margin:2px 0}
+footer{color:#9aa2b1;font-size:12px;line-height:2;padding:5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}
+@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:700px){.topbar{padding:0 14px;height:62px}.search{width:42vw}.top-actions{gap:8px}.top-actions .iconbtn:first-child{display:none}.layout{display:block;margin:16px auto;padding:0 12px}.sidebar{display:none}.stories{margin-bottom:12px}.post-image{height:210px}.composer,.post{padding:14px}.post-actions{gap:14px}.post-actions .action{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">circle<span>.</span></div>
+  <input class="search" id="search" placeholder="Search Circle..." aria-label="Search posts">
+  <div class="top-actions"><button class="iconbtn" aria-label="Messages" onclick="toast('Messages are part of this demo.')">✉</button><button class="iconbtn" aria-label="Notifications" onclick="toast('You are all caught up!')">♧</button><div class="avatar">JD</div></div>
+</header>
+<div class="layout">
+  <aside class="panel sidebar">
+    <div class="profile-mini"><div class="avatar">JD</div><div><strong>Jamie Davis</strong><br><small>@jamiedavis</small></div></div>
+    <div class="nav active"><b>⌂</b> Home</div><div class="nav"><b>⌕</b> Explore</div><div class="nav"><b>▣</b> Messages</div><div class="nav"><b>♧</b> Notifications</div><div class="nav"><b>▤</b> Bookmarks</div><div class="nav"><b>⚙</b> Settings</div>
+    <button class="primary" style="width:100%;margin-top:18px" onclick="document.getElementById('postText').focus()">＋ Create post</button>
+  </aside>
+  <main class="main">
+    <section class="panel stories">
+      <div class="story"><div class="story-ring"><div>＋</div></div>Your story</div>
+      <div class="story"><div class="story-ring"><div>🌻</div></div>Olivia</div>
+      <div class="story"><div class="story-ring"><div>🎧</div></div>Marcus</div>
+      <div class="story"><div class="story-ring"><div>🏞️</div></div>Sophia</div>
+      <div class="story"><div class="story-ring"><div>☕</div></div>Daniel</div>
+      <div class="story"><div class="story-ring"><div>🎨</div></div>Amara</div>
+    </section>
+    <section class="panel composer">
+      <div class="compose-top"><div class="avatar">JD</div><textarea id="postText" placeholder="What's happening in your world?"></textarea></div>
+      <div class="compose-bottom"><div><button class="tool" onclick="toast('Photo sharing is a visual demo feature.')">▧ Photo</button><button class="tool" onclick="toast('Emoji picker coming soon!')">☺ Feeling</button></div><button class="primary" onclick="createPost()">Share post</button></div>
+    </section>
+    <div id="feed">
+      <article class="panel post" data-search="olivia nature weekend sunshine outdoors">
+        <div class="post-head"><div class="avatar" style="background:#ffe8d8;color:#a85d35">OL</div><div class="meta"><strong>Olivia Lee</strong><small>2 hours ago · 🌍</small></div><button class="more">···</button></div>
+        <p>Taking the long way home was definitely the right decision today. A little fresh air can change the whole mood. 🌿</p>
+        <div class="post-image art1">🏞️</div>
+        <div class="post-actions"><button class="action" onclick="like(this)">♡ <span>24</span> Likes</button><button class="action" onclick="toggleComments(this)">▢ 6 Comments</button><button class="action" onclick="toast('Post link copied in this demo!')">↗ Share</button></div>
+        <div class="comments"><div class="comment">Marcus: This view is amazing!</div><div class="comment">Amara: Adding this place to my list ✨</div><div class="commentbox"><input placeholder="Write a comment..."><button class="primary" onclick="addComment(this)">Send</button></div></div>
+      </article>
+      <article class="panel post" data-search="marcus music playlist headphones focus">
+        <div class="post-head"><div class="avatar" style="background:#e9e0ff;color:#7352ad">MK</div><div class="meta"><strong>Marcus King</strong><small>4 hours ago · 🎵</small></div><button class="more">···</button></div>
+        <p>Made a new playlist for getting things done. It is 50% good music and 50% pretending I have my life together. 😂🎧</p>
+        <div class="post-image art2">🎶</div>
+        <div class="post-actions"><button class="action" onclick="like(this)">♡ <span>18</span> Likes</button><button class="action" onclick="toggleComments(this)">▢ 3 Comments</button><button class="action" onclick="toast('Post link copied in this demo!')">↗ Share</button></div>
+        <div class="comments"><div class="comment">Daniel: Send the playlist!</div><div class="commentbox"><input placeholder="Write a comment..."><button class="primary" onclick="addComment(this)">Send</button></div></div>
+      </article>
+      <article class="panel post" data-search="amara art sketch creative work">
+        <div class="post-head"><div class="avatar" style="background:#dff3e9;color:#317b59">AM</div><div class="meta"><strong>Amara Musa</strong><small>Yesterday · 🎨</small></div><button class="more">···</button></div>
+        <p>Small progress is still progress. Finally finished a sketch I have been working on all week. ✨</p>
+        <div class="post-image art3">🎨</div>
+        <div class="post-actions"><button class="action" onclick="like(this)">♡ <span>31</span> Likes</button><button class="action" onclick="toggleComments(this)">▢ 9 Comments</button><button class="action" onclick="toast('Post link copied in this demo!')">↗ Share</button></div>
+        <div class="comments"><div class="comment">Olivia: This is so good!</div><div class="commentbox"><input placeholder="Write a comment..."><button class="primary" onclick="addComment(this)">Send</button></div></div>
+      </article>
+    </div>
+    <p id="empty" class="muted" style="display:none;text-align:center;padding:25px">No matching posts found.</p>
+  </main>
+  <aside class="rightcol">
+    <section class="panel rightcard"><h3>People to follow</h3>
+      <div class="person"><div class="avatar" style="background:#ffe8d8;color:#a85d35">OL</div><div class="meta"><strong>Olivia Lee</strong><small>@olivial</small></div><button class="follow" onclick="follow(this)">Follow</button></div>
+      <div class="person"><div class="avatar" style="background:#e9e0ff;color:#7352ad">MK</div><div class="meta"><strong>Marcus King</strong><small>@marcus.k</small></div><button class="follow" onclick="follow(this)">Follow</button></div>
+      <div class="person"><div class="avatar" style="background:#dff3e9;color:#317b59">AM</div><div class="meta"><strong>Amara Musa</strong><small>@amara.art</small></div><button class="follow" onclick="follow(this)">Follow</button></div>
+    </section>
+    <section class="panel rightcard"><h3>What's happening</h3>
+      <div class="trend"><small>Design · Trending</small><strong>#CreativeSpace</strong><small>2.4k posts</small></div>
+      <div class="trend"><small>Technology · Popular</small><strong>#BuildInPublic</strong><small>1.8k posts</small></div>
+      <div class="trend"><small>Community · Trending</small><strong>#WeekendPlans</strong><small>980 posts</small></div>
+    </section>
+    <footer>About · Help · Privacy · Terms<br>© 2026 Circle. A sample social network.</footer>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function like(button){const count=button.querySelector('span');let n=Number(count.textContent);const liked=button.classList.toggle('liked');count.textContent=liked?n+1:n-1;button.firstChild.textContent=liked?'♥ ':'♡ '}
+function toggleComments(button){const box=button.closest('.post').querySelector('.comments');box.classList.toggle('show')}
+function addComment(button){const input=button.previousElementSibling;const value=input.value.trim();if(!value){toast('Write a comment first.');return}const comment=document.createElement('div');comment.className='comment';comment.textContent='You: '+value;button.closest('.comments').insertBefore(comment,button.closest('.commentbox'));input.value=''}
+function follow(button){const following=button.classList.toggle('following');button.textContent=following?'Following':'Follow';toast(following?'You are now following this person.':'Unfollowed.')}
+function createPost(){const input=document.getElementById('postText');const value=input.value.trim();if(!value){toast('Write something before sharing.');return}const post=document.createElement('article');post.className='panel post';post.dataset.search=value.toLowerCase();post.innerHTML='<div class="post-head"><div class="avatar">JD</div><div class="meta"><strong>Jamie Davis</strong><small>Just now · 🌍</small></div><button class="more">···</button></div>';const p=document.createElement('p');p.textContent=value;post.appendChild(p);const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<button class="action" onclick="like(this)">♡ <span>0</span> Likes</button><button class="action" onclick="toggleComments(this)">▢ 0 Comments</button><button class="action" onclick="toast(\\'Post link copied in this demo!\\')">↗ Share</button>';post.appendChild(actions);const comments=document.createElement('div');comments.className='comments';comments.innerHTML='<div class="commentbox"><input placeholder="Write a comment..."><button class="primary" onclick="addComment(this)">Send</button></div>';post.appendChild(comments);document.getElementById('feed').prepend(post);input.value='';toast('Your post has been shared!')}
+document.getElementById('search').addEventListener('input',function(){const q=this.value.toLowerCase().trim();let visible=0;document.querySelectorAll('.post').forEach(post=>{const match=(post.innerText+' '+(post.dataset.search||'')).toLowerCase().includes(q);post.style.display=match?'':'none';if(match)visible++});document.getElementById('empty').style.display=visible?'none':'block'});
+</script>
+</body>
+</html>
